@@ -7,31 +7,68 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
   <header>
     <h1>הגלריה שלי</h1>
     <p class="subtitle">אוסף התמונות שלי</p>
+
+    <div class="upload-area" id="upload-area">
+      <label for="file-upload">
+        <div class="upload-icon">📷</div>
+        <p><strong>לחץ להוספת תמונות</strong></p>
+        <p class="upload-hint">או גרור לכאן קבצים (JPG, PNG, WEBP…)</p>
+        <input type="file" id="file-upload" accept="image/*" multiple />
+      </label>
+    </div>
+
     <div class="filters">
       <button class="filter-btn active" data-filter="all">הכל</button>
       <button class="filter-btn" data-filter="nature">טבע</button>
       <button class="filter-btn" data-filter="city">עיר</button>
       <button class="filter-btn" data-filter="people">אנשים</button>
+      <button class="filter-btn" data-filter="other">אחר</button>
     </div>
   </header>
 
   <main>
-    <div class="gallery" id="gallery">
-      <!-- תמונות יטענו כאן -->
-    </div>
+    <div class="gallery" id="gallery"></div>
+    <p class="empty-msg" id="empty-msg" hidden>אין תמונות בקטגוריה זו</p>
   </main>
 
   <!-- Lightbox -->
-  <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="lightbox-close">&times;</button>
-    <button class="lightbox-prev" id="lightbox-prev">&#10094;</button>
-    <button class="lightbox-next" id="lightbox-next">&#10095;</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="סגור">&times;</button>
+    <button class="lightbox-prev"  id="lightbox-prev"  aria-label="הקודם">&#10094;</button>
+    <button class="lightbox-next"  id="lightbox-next"  aria-label="הבא">&#10095;</button>
     <div class="lightbox-content">
       <img id="lightbox-img" src="" alt="" />
       <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Upload modal -->
+  <div class="modal-overlay" id="upload-modal" hidden>
+    <div class="modal" role="dialog">
+      <h2>הוספת תמונה</h2>
+      <img id="modal-preview" src="" alt="תצוגה מקדימה" />
+      <label>
+        כותרת
+        <input type="text" id="modal-title" placeholder="שם התמונה" />
+      </label>
+      <label>
+        קטגוריה
+        <select id="modal-category">
+          <option value="nature">טבע</option>
+          <option value="city">עיר</option>
+          <option value="people">אנשים</option>
+          <option value="other">אחר</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn-secondary">דלג</button>
+        <button id="modal-save"   class="btn-primary">הוסף לגלריה</button>
+      </div>
+      <p class="modal-counter" id="modal-counter"></p>
     </div>
   </div>
 
